@@ -501,36 +501,6 @@
   object-fit: cover;
 }
 
-.room-preview figcaption {
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-  left: 15px;
-  padding: 12px 15px;
-  display: grid;
-  gap: 2px;
-  background: var(--paper);
-}
-
-.room-preview__eyebrow {
-  color: var(--crimson);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .16em;
-}
-
-#room-caption {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.room-preview__note {
-  color: var(--ink);
-  font-size: 9px;
-}
-
 .access-card {
   padding: clamp(24px, 4vw, 38px);
   border: 1px solid var(--rose);
@@ -882,10 +852,6 @@
   .room-preview figcaption {
     position: static;
     padding: 12px 15px;
-  }
-
-  #room-caption {
-    font-size: 18px;
   }
 
   .demo-checkout {

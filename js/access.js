@@ -7,7 +7,6 @@ if (accessForm) {
   const emailLabel = document.querySelector("#access-email-label");
   const phoneLabel = document.querySelector("#access-phone-label");
   const roomImage = document.querySelector("#room-image");
-  const roomCaption = document.querySelector("#room-caption");
   const estimateLabel = document.querySelector("#estimate-label");
   const estimatePrice = document.querySelector("#estimate-price");
   const checkout = document.querySelector("#demo-checkout");
@@ -20,13 +19,13 @@ if (accessForm) {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const egyptianPhonePattern = /^(?:(?:\+|00)?20)?(?:0?1[0125]\d{8}|0?[2-3]\d{7,8})$/;
   const spaces = {
-    "individual-workspace": { name: "Individual", price: "EGP 200", priceLabel: "Price", caption: "A concept for focused individual work", image: "image6.jpg", alt: "Illustrative concept of an individual workspace with a personal desk" },
-    "private-room": { name: "Private Room", price: "EGP 500", priceLabel: "Price", caption: "A concept for a quiet private room", image: "image7.jpg", alt: "Illustrative concept for a quiet private room with desk and door" },
-    "shared-workspace": { name: "Shared Workspace", price: "EGP 100", priceLabel: "Price", caption: "A concept for working around a shared table", image: "image8.jpg", alt: "Illustrative concept of a shared table in a sunlit workspace" },
-    startup: { name: "Startup (Whole Floor)", price: "EGP 50,000", priceLabel: "Price", caption: "A concept for a whole-floor company workspace", image: "image9.jpg", alt: "Illustrative whole-floor office with several team workstations", nameLabel: "Contact person", emailLabel: "Work email address", phoneLabel: "Company contact number" },
-    "youth-hub": { name: "Youth Hub", price: "EGP 150 - 300", priceLabel: "Price", caption: "A concept for creative group sessions", image: "image10.jpg", alt: "Illustrative concept for a creative youth hub with a group table" },
-    restaurant: { name: "Restaurant", price: "EGP 200", priceLabel: "Minimum charge", caption: "A concept for dining and gathering", image: "image11.jpg", alt: "Illustrative concept for a restaurant with dining tables and pendant lights" },
-    theatre: { name: "Theatre", price: "EGP 350", priceLabel: "Price", caption: "A concept for a small theatre and stage", image: "image12.jpg", alt: "Illustrative theatre with stage, screen, and rows of seating" }
+    "individual-workspace": { name: "Individual", price: "EGP 200", priceLabel: "Price", image: "image6.jpg", alt: "Illustrative concept of an individual workspace with a personal desk" },
+    "private-room": { name: "Private Room", price: "EGP 500", priceLabel: "Price", image: "image7.jpg", alt: "Illustrative concept for a quiet private room with desk and door" },
+    "shared-workspace": { name: "Shared Workspace", price: "EGP 100", priceLabel: "Price", image: "image8.jpg", alt: "Illustrative concept of a shared table in a sunlit workspace" },
+    startup: { name: "Startup (Whole Floor)", price: "EGP 50,000", priceLabel: "Price", image: "image9.jpg", alt: "Illustrative whole-floor office with several team workstations", nameLabel: "Contact person", emailLabel: "Work email address", phoneLabel: "Company contact number" },
+    "youth-hub": { name: "Youth Hub", price: "EGP 150 - 300", priceLabel: "Price", image: "image10.jpg", alt: "Illustrative concept for a creative youth hub with a group table" },
+    restaurant: { name: "Restaurant", price: "EGP 200", priceLabel: "Minimum charge", image: "image11.jpg", alt: "Illustrative concept for a restaurant with dining tables and pendant lights" },
+    theatre: { name: "Theatre", price: "EGP 350", priceLabel: "Price", image: "image12.jpg", alt: "Illustrative theatre with stage, screen, and rows of seating" }
   };
 
   function showFieldError(field, message) {
@@ -40,13 +39,11 @@ if (accessForm) {
     if (!space) {
       estimateLabel.textContent = "Choose a space to see its price";
       estimatePrice.textContent = "—";
-      roomCaption.textContent = "An illustrative workspace preview";
       roomImage.src = "Images/image13.jpg";
       roomImage.alt = "Terhab workspace preview";
     } else {
       estimateLabel.textContent = `${space.name} · ${space.priceLabel.toLowerCase()}`;
       estimatePrice.textContent = space.price;
-      roomCaption.textContent = space.caption;
       roomImage.src = `Images/${space.image}`;
       roomImage.alt = space.alt;
     }
