@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F3F1">
+  <title>Get Access | Terhab Co-working Space</title>
+  <meta name="description"
+    content="Explore Terhab's workspace options and preview a simple, demo-only access checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solutions.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/access.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="index.html#top" aria-label="Terhab Co-working Space home">
+        <img class="brand__logo" src="Images/Logo.png" alt="Terhab Co-working Space">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu"
+        aria-label="Open navigation menu"><span></span><span></span></button>
+      <div class="nav-menu" id="primary-menu">
+        <ul class="nav-links">
+          <li><a href="index.html#top">Home</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#newsletter">Events</a></li>
+          <li><a href="index.html#contact">Get in Touch</a></li>
+        </ul>
+        <a class="button button--small nav-cta" href="get-access.html" aria-current="page">Get Access <span
+            aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="access-main">
+    <section class="access-intro section-reveal">
+      <p class="eyebrow"><span class="eyebrow__rule"></span> Your next good workday</p>
+      <h1>Find your <em>place.</em></h1>
+      <p>Choose a Terhab space, take a look at the room concept, and preview the access flow.</p>
+    </section>
+
+    <section class="access-layout section-reveal" aria-label="Choose a space and preview access">
+      <figure class="room-preview">
+        <!-- Initial image: Images/image13.jpg (changes to the selected space's image) -->
+        <img id="room-image" src="Images/image13.jpg"
+          alt="Illustrative concept of a sunlit workspace with shared tables and plants">
+        <figcaption>
+          <span class="room-preview__eyebrow">ROOM CONCEPT</span>
+          <span id="room-caption">An illustrative workspace preview</span>
+          <span class="room-preview__note">Illustration only — not a photograph of the actual venue.</span>
+        </figcaption>
+      </figure>
+
+      <div class="access-card">
+        <p class="access-card__eyebrow">A SIMPLE FIRST STEP</p>
+        <h2>Make some <em>room.</em></h2>
+        <form id="access-form" novalidate>
+          <div class="access-field">
+            <label for="space-select">Choose your space</label>
+            <select id="space-select" name="space" required aria-describedby="space-error">
+              <option value="" selected disabled>Select a Terhab space</option>
+              <option value="individual-workspace">Individual</option>
+              <option value="private-room">Private Room</option>
+              <option value="shared-workspace">Shared Workspace</option>
+              <option value="startup">Startup (Whole Floor)</option>
+              <option value="youth-hub">Youth Hub</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="theatre">Theatre</option>
+            </select>
+            <span class="access-error" id="space-error"></span>
+          </div>
+          <div class="access-field">
+            <label for="access-name" id="access-name-label">Your name</label>
+            <input id="access-name" name="name" autocomplete="name" placeholder="Full name" required
+              aria-describedby="access-name-error">
+            <span class="access-error" id="access-name-error"></span>
+          </div>
+          <div class="access-field">
+            <label for="access-email" id="access-email-label">Email address</label>
+            <input id="access-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+              required aria-describedby="access-email-error">
+            <span class="access-error" id="access-email-error"></span>
+          </div>
+          <div class="access-field">
+            <label for="access-phone" id="access-phone-label">Phone number</label>
+            <input id="access-phone" name="phone" type="tel" autocomplete="tel" placeholder="01X XXX XXXX" required
+              aria-describedby="access-phone-error">
+            <span class="access-error" id="access-phone-error"></span>
+          </div>
+          <div id="space-specific-fields" aria-live="polite"></div>
+          <div class="access-estimate">
+            <span id="estimate-label">Choose a space to see its price</span>
+            <strong id="estimate-price">—</strong>
+          </div>
+          <p class="access-disclaimer">Prices are in EGP. Billing period and availability are confirmed with Terhab.
+            Restaurant price is a minimum charge.</p>
+          <button class="button access-submit" type="submit">Review access <span aria-hidden="true">↗</span></button>
+          <p class="access-privacy-note">Preview only. Information entered here stays in this browser and is not
+            submitted or stored.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="demo-checkout" id="demo-checkout" aria-labelledby="checkout-title" hidden>
+      <div class="demo-checkout__copy">
+        <p class="access-card__eyebrow">CHECKOUT PREVIEW</p>
+        <h2 id="checkout-title">A clear next <em>step.</em></h2>
+        <p>This is a visual-only checkout demo. It does not collect card details, take payment, or make a booking.</p>
+      </div>
+      <div class="checkout-summary">
+        <div><span>Selected space</span><strong id="checkout-space">—</strong></div>
+        <div><span id="checkout-price-label">Price</span><strong id="checkout-price">—</strong></div>
+        <dl class="checkout-details" id="checkout-details"></dl>
+        <div class="checkout-card-preview" aria-label="Illustrative payment card preview">
+          <span>TERHAB ACCESS</span><span aria-hidden="true">•••• &nbsp; •••• &nbsp; •••• &nbsp; 0000</span><small>DEMO
+            ONLY</small>
+        </div>
+        <button class="button button--dark" type="button" id="demo-complete">Complete demo checkout</button>
+        <p class="demo-checkout__status" id="checkout-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <template id="fields-individual-workspace">
+      <div class="access-field">
+        <label for="visit-date">Preferred visit date (optional)</label>
+        <input id="visit-date" name="visitDate" type="date">
+      </div>
+      <div class="access-field">
+        <label for="work-focus">What would you like to work on? (optional)</label>
+        <input id="work-focus" name="workFocus" placeholder="A little about your workday">
+      </div>
+    </template>
+    <template id="fields-private-room">
+      <div class="access-field">
+        <label for="room-people">How many people need the room?</label>
+        <input id="room-people" name="roomPeople" type="number" min="1" step="1" inputmode="numeric" required
+          aria-describedby="room-people-error">
+        <span class="access-error" id="room-people-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="room-purpose">What will you use the room for? (optional)</label>
+        <input id="room-purpose" name="roomPurpose" placeholder="Focused work, a meeting, and so on">
+      </div>
+    </template>
+    <template id="fields-shared-workspace">
+      <div class="access-field">
+        <label for="workstations">How many workstations do you need?</label>
+        <input id="workstations" name="workstations" type="number" min="1" step="1" inputmode="numeric" required
+          aria-describedby="workstations-error">
+        <span class="access-error" id="workstations-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="shared-date">Preferred start date (optional)</label>
+        <input id="shared-date" name="preferredStartDate" type="date">
+      </div>
+    </template>
+    <template id="fields-startup">
+      <div class="access-field">
+        <label for="company-name">Company name</label>
+        <input id="company-name" name="companyName" autocomplete="organization" required
+          aria-describedby="company-name-error" placeholder="Registered or trading name">
+        <span class="access-error" id="company-name-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="team-size">Team size</label>
+        <input id="team-size" name="teamSize" type="number" min="1" step="1" inputmode="numeric" required
+          aria-describedby="team-size-error">
+        <span class="access-error" id="team-size-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="startup-date">Preferred floor rental start date (optional)</label>
+        <input id="startup-date" name="preferredStartDate" type="date">
+      </div>
+    </template>
+    <template id="fields-youth-hub">
+      <div class="access-field">
+        <label for="group-size">How many people are in the group?</label>
+        <input id="group-size" name="groupSize" type="number" min="1" step="1" inputmode="numeric" required
+          aria-describedby="group-size-error">
+        <span class="access-error" id="group-size-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="age-group">Age group</label>
+        <select id="age-group" name="ageGroup" required aria-describedby="age-group-error">
+          <option value="" selected disabled>Choose an age group</option>
+          <option>Under 13</option>
+          <option>13–17</option>
+          <option>18+</option>
+          <option>Mixed ages</option>
+        </select>
+        <span class="access-error" id="age-group-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="session-focus">What are you planning?</label>
+        <select id="session-focus" name="sessionFocus" required aria-describedby="session-focus-error">
+          <option value="" selected disabled>Choose a session type</option>
+          <option>Learning or study</option>
+          <option>Creative workshop</option>
+          <option>Community gathering</option>
+          <option>Something else</option>
+        </select>
+        <span class="access-error" id="session-focus-error"></span>
+      </div>
+      <p class="access-field-note">Please share group details only, not participants’ personal information.</p>
+    </template>
+    <template id="fields-restaurant">
+      <div class="access-field">
+        <label for="guest-count">How many people will be attending?</label>
+        <input id="guest-count" name="guestCount" type="number" min="1" step="1" inputmode="numeric" required
+          aria-describedby="guest-count-error">
+        <span class="access-error" id="guest-count-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="restaurant-date">Preferred date (optional)</label>
+        <input id="restaurant-date" name="preferredDate" type="date">
+      </div>
+      <div class="access-field">
+        <label for="restaurant-notes">Occasion or dietary notes (optional)</label>
+        <textarea id="restaurant-notes" name="restaurantNotes" rows="3"
+          placeholder="Anything the team should know?"></textarea>
+      </div>
+    </template>
+    <template id="fields-theatre">
+      <div class="access-field">
+        <label for="audience-size">Expected audience size</label>
+        <input id="audience-size" name="audienceSize" type="number" min="1" step="1" inputmode="numeric" required
+          aria-describedby="audience-size-error">
+        <span class="access-error" id="audience-size-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="event-type">What kind of event is it?</label>
+        <select id="event-type" name="eventType" required aria-describedby="event-type-error">
+          <option value="" selected disabled>Choose an event type</option>
+          <option>Screening</option>
+          <option>Talk or presentation</option>
+          <option>Performance</option>
+          <option>Something else</option>
+        </select>
+        <span class="access-error" id="event-type-error"></span>
+      </div>
+      <div class="access-field">
+        <label for="theatre-date">Preferred date (optional)</label>
+        <input id="theatre-date" name="preferredDate" type="date">
+      </div>
+      <div class="access-field">
+        <label for="theatre-tech">Audio/visual needs (optional)</label>
+        <textarea id="theatre-tech" name="technicalNeeds" rows="3"
+          placeholder="Tell us what your event needs"></textarea>
+      </div>
+    </template>
+
+    <p class="access-back"><a href="solutions.html">← Back to all spaces</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="index.html#top" aria-label="Terhab Co-working Space, back to top"><img
+            class="brand__logo" src="Images/Logo.png" alt="Terhab Co-working Space" loading="lazy"></a>
+        <p>A little room to do<br>your best work.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Explore</h2><a href="solutions.html">Solutions</a><a href="index.html#contact">Get in touch</a>
+      </div>
+      <div class="footer-column footer-column--contact">
+        <h2>Come say hello</h2>
+        <address>Terhab Co-working space, Al Ahram, El-Montaza, Heliopolis, Cairo Governorate 4460233</address><a
+          href="mailto:info@terhabco-space.com">info@terhabco-space.com</a><a href="tel:+201253853388">(+20) 12 538 533
+          88</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Terhab Co-working Space 2026. All rights reserved.</p><a href="index.html#top">Back to the top ↑</a>
+    </div>
+  </footer>
+</body>
+
+</html>
